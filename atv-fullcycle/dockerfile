@@ -1,0 +1,12 @@
+# Stage 1: Builder (onde o token é usado)
+FROM ubuntu:latest as builder
+ARG GIT_TOKEN
+RUN apt-get update && apt-get install -y git
+RUN git config --global user.name "usuario_test"
+RUN git config --global user.token ${GIT_TOKEN}
+
+# Stage 2: Final (imagem limpa)docke
+FROM ubuntu:latest
+RUN apt-get update && apt-get install -y git
+# Copia apenas a configuração, sem levar os argumentos de build
+COPY --from=builder /root/.gitconfig /root/.gitconfig
